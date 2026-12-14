@@ -260,6 +260,47 @@ section{padding:84px 0 8px}
 .reveal{transform:translateY(14px);transition:.55s ease}
 footer{margin-top:64px}
 @media(max-width:640px){.sec-head h2{font-size:29px}.cta h2{font-size:30px}section{padding:64px 0 4px}}
+
+/* ===== tall / desktop-mode-on-phone hero fix ===== */
+@media(max-aspect-ratio:4/5){
+ .hero{height:122svh}
+ .hero-side{display:none}
+ .award{margin-top:96px}
+ .hero-title .line1{font-size:clamp(44px,9.5vw,92px);white-space:nowrap}
+ .hero-title .line2{font-size:clamp(38px,8.6vw,84px);white-space:nowrap}
+ .portrait{width:min(640px,92vw);margin-top:-5svh}
+ .hero-bottom{position:absolute;left:28px;right:28px;bottom:40px;width:auto;padding:0}
+ .resume{position:static;transform:none;color:#fff}
+ .getintouch{left:auto;right:28px;bottom:104px;transform:none}
+ .glow{bottom:-34%}
+}
+@media(max-aspect-ratio:4/5) and (max-width:640px){
+ .hero-bottom{left:18px;right:18px;bottom:34px}
+ .getintouch{right:18px;bottom:92px}
+ .award{margin-top:84px}
+}
+
+@media(max-aspect-ratio:4/5) and (min-width:641px){
+ .hero-sticky{justify-content:flex-start}
+ .award{margin-top:17svh;font-size:14px}
+ .hero-title .line1{font-size:clamp(72px,10.5vw,108px)}
+ .hero-title .line2{font-size:clamp(64px,9.6vw,100px)}
+ .portrait{width:min(800px,94vw);margin-top:-3svh}
+ .socials a{width:46px;height:46px}
+ .getintouch{font-size:16px;padding:18px 36px;bottom:118px}
+ .resume{font-size:14px}
+ .menu a{font-size:15px}.logo{font-size:19px}
+}
+
+@media(max-aspect-ratio:4/5) and (min-width:641px){
+ .award{margin-top:7svh}
+ .hero-title .line1{font-size:min(11vw,5.6svh)}
+ .hero-title .line2{font-size:min(10vw,5.1svh)}
+ .portrait{width:min(94vw,42svh)}
+ .socials a{width:52px;height:52px}
+ .getintouch{font-size:17px;padding:20px 40px;bottom:132px}
+ .resume{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -445,7 +486,7 @@ function heroScroll(){
   const r=heroEl.getBoundingClientRect();
   const total=heroEl.offsetHeight-innerHeight;
   const prog=Math.min(1,Math.max(0,-r.top/total));
-  const off=innerHeight*0.17,travel=innerHeight*0.135;portraitEl.style.transform=`translateY(${off-prog*travel}px)`;
+  const vh=Math.min(innerHeight,900),off=vh*0.17,travel=vh*0.135;portraitEl.style.transform=`translateY(${off-prog*travel}px)`;
   titleEl.style.transform=`translateY(${prog*46}px)`;
   portraitEl.style.zIndex=prog>0.32?7:2;
   titleEl.style.opacity=1-prog*0.25;
