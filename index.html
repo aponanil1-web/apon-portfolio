@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Md Mamunur Roshid Apon", "alternateName": "Apon", "url": "https://aponanil.onrender.com/", "image": "https://aponanil.onrender.com/og-image.jpg", "jobTitle": ["Chief of Operations", "Head of Content Department", "Academic ICT Instructor"], "worksFor": [{"@type": "Organization", "name": "Hulkenstein Ltd.", "url": "https://hulkenstein.com/"}, {"@type": "Organization", "name": "Adamya Group", "url": "https://adamyagroup.com/"}, {"@type": "Organization", "name": "QNA Publication", "url": "https://qnapublication.com/"}, {"@type": "Organization", "name": "QZ Test", "url": "https://www.qztestexam.com/"}], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Green University of Bangladesh"}, "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"}, "knowsAbout": ["Operations Management", "Content Department Leadership", "Photography", "Digital Content Making", "Server and System Engineering", "Networking", "Academic ICT Instruction", "Android Development", "Artificial Intelligence"], "sameAs": ["https://www.linkedin.com/in/md-mamunur-roshid-apon/", "https://github.com/aponanil1-web", "https://www.instagram.com/anil_apon/", "https://www.facebook.com/profile.php?id=100009588769029", "https://youtube.com/@aponanil4412?si=CjS5JrvOILl0hQfb"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Md Mamunur Roshid Apon", "alternateName": "Apon", "url": "https://aponanil.onrender.com/", "image": "https://aponanil.onrender.com/og-image.jpg", "jobTitle": ["Chief of Operations", "Head of Content Department", "Academic ICT Instructor"], "worksFor": [{"@type": "Organization", "name": "Hulkenstein Ltd.", "url": "https://hulkenstein.com/"}, {"@type": "Organization", "name": "Adamya Group", "url": "https://adamyagroup.com/"}, {"@type": "Organization", "name": "QNA Publication", "url": "https://qnapublication.com/"}, {"@type": "Organization", "name": "QZ Test", "url": "https://www.qztestexam.com/"}], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Green University of Bangladesh"}, "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"}, "knowsAbout": ["Operations Management", "Content Department Leadership", "Photography", "Digital Content Making", "Server and System Engineering", "Networking", "Academic ICT Instruction", "Android Development", "Artificial Intelligence"], "sameAs": ["https://www.linkedin.com/in/md-mamunur-roshid-apon/", "https://github.com/aponanil1-web", "https://www.instagram.com/anil_apon/", "https://www.facebook.com/profile.php?id=100009588769029", "https://youtube.com/@aponanil4412?si=CjS5JrvOILl0hQfb"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Claude Code 101", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Anthropic"}, "url": "https://academy.claude.com/verify/a9f1c6b5f7cfb0a9cbaad1f3be3f6be8"}, {"@type": "EducationalOccupationalCredential", "name": "AI Fluency: Framework and Foundations", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Anthropic"}, "url": "https://academy.claude.com/verify/034a84bb3e1fd1d87bb45f7b03e7b3bc"}, {"@type": "EducationalOccupationalCredential", "name": "AI Capabilities and Limitations", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Anthropic"}, "url": "https://academy.claude.com/verify/7ae9265a1a026126d828537f324ac7e5"}, {"@type": "EducationalOccupationalCredential", "name": "Building Effective Human-Agent Teams (Beta)", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Anthropic"}, "url": "https://academy.claude.com/verify/b69e2e49b68a7f01acd49e9c68ea0c0d"}, {"@type": "EducationalOccupationalCredential", "name": "Employability Skills: JobReady (With AI) v2 — Advanced Level", "credentialCategory": "certificate", "recognizedBy": {"@type": "Organization", "name": "Wadhwani Foundation"}}]}</script>
 <style>
 :root{--bg:#050508;--card:#0e0e14;--card2:#14141d;--title:#fff;--text:#c9c9d6;--muted:#8b8b9e;--line:rgba(255,255,255,.09);--purple:#7c5cff;--purple2:#a78bfa}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -196,6 +196,19 @@ h2,h3{letter-spacing:-.02em}
 .co-card p{font-size:15px}
 .co-visit{display:inline-block;margin-top:16px;color:#fff;font-size:14px;font-weight:600}
 @media(max-width:760px){.co-grid{grid-template-columns:1fr}.co-logo{height:92px}}
+
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cert-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;color:var(--text);transition:.35s}
+.cert-card:hover{border-color:rgba(167,139,250,.55);transform:translateY(-4px)}
+.cert-card.wide{grid-column:1/-1}
+.cert-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.cert-issuer{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--purple2)}
+.cert-date{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cert-card h3{color:#fff;font-size:21px;line-height:1.35;margin-bottom:10px}
+.cert-card p{font-size:14.5px;flex:1}
+.cert-link{display:inline-block;margin-top:18px;color:#fff;font-size:14px;font-weight:600}
+.cert-link span{color:var(--purple2)}
+@media(max-width:760px){.cert-grid{grid-template-columns:1fr}.cert-card{padding:24px}.cert-card h3{font-size:19px}}
 </style>
 </head>
 <body>
@@ -203,7 +216,7 @@ h2,h3{letter-spacing:-.02em}
 <header><div class="nav">
 <a class="logo" href="#home">Apon</a>
 <nav class="menu" id="menu">
-<a href="#about">About Me</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+<a href="#about">About Me</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
 </nav>
 <button class="burger" id="burger" aria-label="Menu">☰</button>
 </div></header>
@@ -312,8 +325,20 @@ h2,h3{letter-spacing:-.02em}
 </div>
 </section>
 
+
+<section id="certificates" class="reveal">
+<div class="sec-head"><small>07 · Credentials</small><h2>My <span>Certificates</span></h2></div>
+<div class="cert-grid">
+<a class="cert-card" href="https://academy.claude.com/verify/a9f1c6b5f7cfb0a9cbaad1f3be3f6be8" target="_blank" rel="noopener"><div class="cert-top"><span class="cert-issuer">Anthropic · Claude Academy</span><span class="cert-date">Dec 2026</span></div><h3>Claude Code 101</h3><p>Practical Claude Code workflows for building, debugging and shipping software with an AI coding agent.</p><span class="cert-link">Verify credential <span>↗</span></span></a>
+<a class="cert-card" href="https://academy.claude.com/verify/034a84bb3e1fd1d87bb45f7b03e7b3bc" target="_blank" rel="noopener"><div class="cert-top"><span class="cert-issuer">Anthropic · Claude Academy</span><span class="cert-date">Nov 2026</span></div><h3>AI Fluency: Framework and Foundations</h3><p>A framework for working with AI effectively, efficiently, ethically and safely.</p><span class="cert-link">Verify credential <span>↗</span></span></a>
+<a class="cert-card" href="https://academy.claude.com/verify/7ae9265a1a026126d828537f324ac7e5" target="_blank" rel="noopener"><div class="cert-top"><span class="cert-issuer">Anthropic · Claude Academy</span><span class="cert-date">Nov 2026</span></div><h3>AI Capabilities and Limitations</h3><p>What current AI systems can and cannot do, and how to judge where they fit in real work.</p><span class="cert-link">Verify credential <span>↗</span></span></a>
+<a class="cert-card" href="https://academy.claude.com/verify/b69e2e49b68a7f01acd49e9c68ea0c0d" target="_blank" rel="noopener"><div class="cert-top"><span class="cert-issuer">Anthropic · Claude Academy</span><span class="cert-date">Nov 2026</span></div><h3>Building Effective Human-Agent Teams (Beta)</h3><p>Designing teams where people and AI agents divide work, review each other and stay accountable.</p><span class="cert-link">Verify credential <span>↗</span></span></a>
+<a class="cert-card wide" href="certificates/Wadhwani_Employability_Skills_JobReady_AI_v2.pdf" target="_blank" rel="noopener"><div class="cert-top"><span class="cert-issuer">Wadhwani Foundation</span><span class="cert-date">Sep 2026</span></div><h3>Employability Skills: JobReady (With AI) v2 — Advanced Level</h3><p>Skill Readiness Certificate from Green University of Bangladesh: 75 hours of training and in-class application, completed 2 September 2026.</p><span class="cert-link">View certificate <span>↗</span></span></a>
+</div>
+</section>
+
 <section id="contact" class="reveal">
-<div class="sec-head"><small>07 · Get In Touch</small><h2>Find Me <span>Online</span></h2></div>
+<div class="sec-head"><small>08 · Get In Touch</small><h2>Find Me <span>Online</span></h2></div>
 <div class="links"><a class="linkrow" href="https://www.linkedin.com/in/md-mamunur-roshid-apon/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
 <a class="linkrow" href="https://github.com/aponanil1-web" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
 <a class="linkrow" href="https://www.instagram.com/anil_apon/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
