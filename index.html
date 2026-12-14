@@ -304,6 +304,15 @@ footer{margin-top:64px}
 
 .pimg{width:100%;height:168px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(255,255,255,.1);margin-bottom:16px;display:block}
 .pcard{justify-content:flex-start;text-align:left}
+
+/* ===== desktop 100% zoom: hero fits viewport ===== */
+@media(min-width:641px) and (min-aspect-ratio:4/5){
+ .award{margin-top:88px}
+ .portrait{width:min(52vw,64svh);margin-top:-11svh}
+ .hero-bottom{position:absolute;left:28px;right:28px;bottom:34px;width:auto;padding:0;margin-top:0}
+ .resume{position:static;transform:none;color:#fff}
+ .getintouch{bottom:100px;right:28px}
+}
 </style>
 </head>
 <body>
