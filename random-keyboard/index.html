@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Keyboard — a layout that exists once · by Apon</title>
+<meta name="description" content="Random Keyboard reshuffles its keys every time it opens, so a video of your hands cannot reveal your password. Free Android app, zero permissions, no internet, no typing history.">
+<link rel="canonical" href="https://aponanil.onrender.com/random-keyboard/">
+<meta property="og:title" content="Random Keyboard — this layout will never exist again">
+<meta property="og:description" content="Keys shuffle every time. Film your hands, record the sound — the password stays yours. Free Android download.">
+<meta property="og:image" content="https://aponanil.onrender.com/random-keyboard/card.png">
+<meta property="og:url" content="https://aponanil.onrender.com/random-keyboard/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#f2f2f2;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 24px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.top a{color:#8a8f94;text-decoration:none;font-weight:500;font-size:14px}
+.top a:hover{color:#f2f2f2}
+h1{font-size:clamp(36px,7vw,56px);line-height:1.08;font-weight:600;letter-spacing:-.03em;margin-top:44px;max-width:620px}
+.intro{font-size:17px;line-height:26px;color:#b9c4c7;margin-top:16px;max-width:560px}
+.kb{margin-top:32px;background:#0a0a0a;border:1px solid #1c1c1e;border-radius:20px;padding:18px 12px 14px}
+.tools{display:flex;align-items:center;gap:2px;padding:0 6px 12px}
+.tool{background:none;border:0;color:#0aa08e;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 8px}
+.tool.on{color:#f2f2f2}
+.layout-id{margin-left:auto;font-size:13px;color:#8a8f94;font-weight:500}
+.krow{display:flex;gap:5px;margin-top:5px}
+.krow.inset{padding:0 4.5%}
+.key{position:relative;flex:1;min-width:0;height:56px;border:0;border-radius:9px;background:#1d1d1f;color:#8fd8e8;font-family:inherit;font-size:22px;font-weight:500;cursor:pointer;padding:0}
+.key:active{background:#2a2a2d}
+.key.hot{background:#f2c418;color:#000}
+.sec{position:absolute;top:4px;right:6px;font-size:13px;font-weight:600;color:#f2c418}
+.key.hot .sec{color:#000}
+.fn{background:#079b8c;color:#fff;font-size:14px;font-weight:600}
+.wide{flex:1.45}.space{flex:3.2;color:#8a8f94;font-size:15px}
+.cta{display:block;text-align:center;margin-top:26px;padding:17px;border-radius:13px;background:#079b8c;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
+.cta:hover{background:#0aa08e}
+.meta{text-align:center;font-size:14px;color:#8a8f94;margin-top:12px;line-height:21px}
+.line{margin-top:34px;padding-top:24px;border-top:1px solid #1c1c1e;font-size:16px;line-height:25px;color:#b9c4c7;max-width:600px}
+.line b{color:#f2f2f2;font-weight:600}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:40px}
+.row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #1c1c1e;align-items:flex-start}
+.num{font-size:15px;font-weight:600;color:#0aa08e;min-width:18px;padding-top:2px}
+.rt{font-size:16px;font-weight:600}
+.rs{font-size:15px;line-height:22px;color:#a8b6ba;margin-top:4px;max-width:600px}
+.rs a{color:#8fd8e8}
+footer{margin-top:44px;padding-top:24px;border-top:1px solid #1c1c1e;font-size:14px;color:#8a8f94;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#a8b6ba;text-decoration:none}
+footer b{color:#d8d8d8;font-weight:600}
+@media(max-width:520px){.key{height:48px;font-size:19px}.sec{font-size:11px;right:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">Random Keyboard <a href="/">by Apon ↗</a></div>
+
+<h1>This layout will never exist again.</h1>
+<p class="intro">The keys shuffle every time the keyboard opens. Someone filming your hands, or listening to your keystrokes on a call, sees movement — not your password.</p>
+
+<div class="kb">
+<div class="tools">
+<button class="tool" id="shuffle">Shuffle</button>
+<button class="tool on">abc</button><button class="tool">123</button><button class="tool">#+=</button>
+<span class="layout-id" id="layoutId">Layout 4821</span>
+</div>
+<div id="keys"></div>
+</div>
+
+<a class="cta" href="RandomKeyboard.apk" download>Download for Android</a>
+<p class="meta">Version 2.2.0 · 161 KB · Android 7 or newer · Free<br>Zero permissions. No internet, no typing history.</p>
+
+<p class="line"><b>10<sup>89</sup> possible layouts.</b> Letters, numbers, symbols and the yellow corner characters all move, so the same finger movement never means the same character twice.</p>
+
+<h2>Install in a minute</h2>
+<div class="row"><div class="num">1</div><div><div class="rt">Download and install</div><div class="rs">Tap the download button above. Android may ask you to allow installs from your browser — that is normal for apps outside the Play Store.</div></div></div>
+<div class="row"><div class="num">2</div><div><div class="rt">Enable the keyboard</div><div class="rs">Open Random Keyboard and follow the setup checklist. It checks each step for you.</div></div></div>
+<div class="row"><div class="num">3</div><div><div class="rt">Switch when it matters</div><div class="rs">Use your normal keyboard for chat. Before a password or PIN, swipe the spacebar, tap switch, or use the Quick Settings tile to choose Random Keyboard.</div></div></div>
+
+<h2>Three modes</h2>
+<div class="row"><div><div class="rt">Password</div><div class="rs">A new layout every time the keyboard opens. For bank, email and account passwords.</div></div></div>
+<div class="row"><div><div class="rt">PIN</div><div class="rs">Keys move after every tap. For mobile banking and wallet PINs in public.</div></div></div>
+<div class="row"><div><div class="rt">Secret note</div><div class="rs">Keys move after every word. For private notes on a shared or recorded screen.</div></div></div>
+
+<h2>Honest limits</h2>
+<div class="row"><div><div class="rt">It hides your hands, not your screen</div><div class="rs">If someone can read the keyboard itself, no layout can protect you. Cover the screen for PINs.</div></div></div>
+<div class="row"><div><div class="rt">It is slower, on purpose</div><div class="rs">There is no muscle memory to rely on. That is the point — and why you switch back for everyday typing.</div></div></div>
+<div class="row"><div><div class="rt">Nothing to leak</div><div class="rs">The app requests no permissions at all, including no internet. Read the <a href="privacy.html">privacy policy</a>.</div></div></div>
+
+<footer>
+<span>Random Keyboard 2.2 · <b>by Apon</b></span>
+<span><a href="/">aponanil.onrender.com</a> · <a href="privacy.html">Privacy</a></span>
+</footer>
+</div>
+<script>
+(function(){
+var letters="abcdefghijklmnopqrstuvwxyz".split(""),sec="1234567890@#&*-!?()\"':/$%+".split("");
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function render(){
+ var a=sh(letters),s=sh(sec),html="",idx=0,hot=Math.floor(Math.random()*26);
+ [a.slice(0,10),a.slice(10,19),a.slice(19,26)].forEach(function(r,ri){
+  html+='<div class="krow'+(ri===1?" inset":"")+'">';
+  if(ri===2)html+='<button class="key fn wide" aria-label="Shift">⇧</button>';
+  r.forEach(function(c){var i=idx++;html+='<button class="key'+(i===hot?" hot":"")+'"><span class="sec">'+s[i]+'</span>'+c+'</button>';});
+  if(ri===2)html+='<button class="key fn wide" aria-label="Delete">⌫</button>';
+  html+="</div>";
+ });
+ html+='<div class="krow"><button class="key fn">?123</button><button class="key fn">switch</button><button class="key space">◂ Random ▸</button><button class="key fn">.</button><button class="key fn">↵</button></div>';
+ document.getElementById("keys").innerHTML=html;
+ document.getElementById("layoutId").textContent="Layout "+Math.floor(1000+Math.random()*9000);
+ document.querySelectorAll(".key").forEach(function(k){k.onclick=render;});
+}
+document.getElementById("shuffle").onclick=render;
+render();setInterval(render,5000);
+})();
+</script>
+</body>
+</html>
