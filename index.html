@@ -470,7 +470,7 @@ h1,h2,h3,.logo,.hero-title .line1,.hero-title .line2{font-family:"Archivo","Hank
 <a class="btn" href="mailto:aponanil1@gmail.com">aponanil1@gmail.com</a> <a class="btn ghost" href="https://www.linkedin.com/in/md-mamunur-roshid-apon/" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 
-<footer><span>© Md Mamunur Roshid Apon · Dhaka, Bangladesh</span><span>Built with HTML, CSS &amp; JavaScript</span></footer>
+<footer><span>© Md Mamunur Roshid Apon · Dhaka, Bangladesh</span><span id="visitCount"></span><span>Built with HTML, CSS &amp; JavaScript</span></footer>
 </div>
 </main>
 
@@ -518,6 +518,17 @@ function heroScroll(){
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{heroScroll();ticking=false})}},{passive:true});heroScroll();
 const cur=document.getElementById('cursor');
 addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+</script>
+
+<script>
+(function(){try{
+ var counted=sessionStorage.getItem('apon-counted');
+ var url='https://abacus.jasoncameron.dev/'+(counted?'get':'hit')+'/aponanil-onrender-com/site-visits';
+ if(!counted)sessionStorage.setItem('apon-counted','1');
+ fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(d&&typeof d.value==='number')document.getElementById('visitCount').textContent=d.value.toLocaleString('en-US')+' visits';
+ }).catch(function(){});
+}catch(e){}})();
 </script>
 </body>
 </html>

@@ -71,8 +71,8 @@ footer b{color:#d8d8d8;font-weight:600}
 <div id="keys"></div>
 </div>
 
-<a class="cta" href="RandomKeyboard.apk" download>Download for Android</a>
-<p class="meta">Version 2.2.0 · 161 KB · Android 7 or newer · Free<br>Zero permissions. No internet, no typing history.</p>
+<a class="cta" id="dlBtn" href="RandomKeyboard.apk" download>Download for Android</a>
+<p class="meta">Version 2.2.0 · 161 KB · Android 7 or newer · Free<br>Zero permissions. No internet, no typing history.<br><span id="dlCount"></span></p>
 
 <p class="line"><b>10<sup>89</sup> possible layouts.</b> Letters, numbers, symbols and the yellow corner characters all move, so the same finger movement never means the same character twice.</p>
 
@@ -116,6 +116,24 @@ function render(){
 }
 document.getElementById("shuffle").onclick=render;
 render();setInterval(render,5000);
+})();
+</script>
+
+<script>
+(function(){
+ var NS='aponanil-onrender-com';
+ function fmt(n){return n.toLocaleString('en-US');}
+ function show(n){var el=document.getElementById('dlCount');if(el&&typeof n==='number')el.textContent=fmt(n)+' downloads';}
+ fetch('https://abacus.jasoncameron.dev/get/'+NS+'/rk-downloads',{cache:'no-store'})
+  .then(function(r){return r.json()}).then(function(d){show(d&&d.value)}).catch(function(){});
+ try{
+  if(!sessionStorage.getItem('rk-counted')){sessionStorage.setItem('rk-counted','1');
+   fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/rk-visits',{cache:'no-store'}).catch(function(){});}
+ }catch(e){}
+ document.getElementById('dlBtn').addEventListener('click',function(){
+  fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/rk-downloads',{cache:'no-store',keepalive:true})
+   .then(function(r){return r.json()}).then(function(d){show(d&&d.value)}).catch(function(){});
+ });
 })();
 </script>
 </body>
