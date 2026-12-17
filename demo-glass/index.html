@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass demo — Apon</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:#f4f4f8;background:#07070d;overflow-x:hidden;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:0;background:
+ radial-gradient(560px 420px at 12% 8%,rgba(124,92,255,.55),transparent 65%),
+ radial-gradient(520px 420px at 88% 18%,rgba(10,160,142,.42),transparent 65%),
+ radial-gradient(700px 520px at 50% 92%,rgba(124,92,255,.34),transparent 65%),
+ linear-gradient(160deg,#0b0b16,#07070d 55%,#0a0f14)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:20px 20px 56px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+nav.glass{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:18px;position:sticky;top:14px;z-index:5}
+.logo{font-family:'Archivo',sans-serif;font-stretch:94%;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.nav-links{display:flex;gap:22px;font-size:14.5px;color:#cfd2e0}
+.nav-links a{color:inherit;text-decoration:none}
+.btn{display:inline-block;padding:13px 24px;border-radius:14px;background:rgba(124,92,255,.85);color:#fff;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.btn.ghost{background:rgba(255,255,255,.08)}
+.hero{margin-top:26px;padding:44px 40px 0;overflow:hidden;text-align:center}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#c9bcff}
+h1{font-family:'Archivo',sans-serif;font-stretch:94%;font-size:clamp(44px,8.5vw,92px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin-top:14px}
+h1 .thin{font-weight:520;color:#e6e2ff}
+.sub{max-width:620px;margin:18px auto 0;color:#d5d8e6;font-size:17px}
+.hero-cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.portrait{width:min(400px,82vw);margin:8px auto 0;display:block;filter:grayscale(100%) contrast(1.05);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.stat{padding:22px 18px;text-align:center}
+.stat b{font-family:'Archivo',sans-serif;font-size:32px;letter-spacing:-.02em;display:block}
+.stat span{font-size:13.5px;color:#c6c9d8}
+h2{font-family:'Archivo',sans-serif;font-stretch:94%;font-size:clamp(30px,5vw,44px);letter-spacing:-.025em;margin:52px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{padding:20px}
+.card img{width:100%;border-radius:14px;display:block}
+.tag{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#9fe8dc;margin-top:16px;display:block}
+.card h3{font-family:'Archivo',sans-serif;font-size:21px;margin:6px 0 8px;letter-spacing:-.02em}
+.card p{font-size:15px;color:#d5d8e6}
+.card a{color:#fff;font-weight:600;text-decoration:none;display:inline-block;margin-top:14px}
+.about{padding:30px}
+.about p{color:#dcdff0;font-size:16.5px;max-width:760px}
+footer{margin-top:48px;padding:20px;text-align:center;color:#c6c9d8;font-size:14px}
+.demo-note{margin-top:16px;text-align:center;font-size:13.5px;color:#aeb3c6}
+@media(max-width:640px){.nav-links{display:none}.hero{padding:34px 20px 0}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+<nav class="glass">
+<div class="logo">Apon</div>
+<div class="nav-links"><a href="#">About</a><a href="#">Experience</a><a href="#">Projects</a><a href="#">Contact</a></div>
+<a class="btn" href="#" style="padding:10px 18px">Get in touch</a>
+</nav>
+
+<section class="hero glass">
+<div class="eyebrow">Chief of Operations · Dhaka</div>
+<h1>Hi, I'm Apon<br><span class="thin">Operations &amp; Content</span></h1>
+<p class="sub">I run operations across Hulkenstein, Adamya Group, QNA Publication and QZ Test — and build the tools my teams work with.</p>
+<div class="hero-cta"><a class="btn" href="#">See my work</a><a class="btn ghost" href="#">Download CV</a></div>
+<img class="portrait" src="portrait.webp" alt="Md Mamunur Roshid Apon">
+</section>
+
+<div class="stats">
+<div class="stat glass"><b>4</b><span>Companies</span></div>
+<div class="stat glass"><b>11+</b><span>Projects</span></div>
+<div class="stat glass"><b>6</b><span>Certificates</span></div>
+<div class="stat glass"><b>46</b><span>Team members</span></div>
+</div>
+
+<h2>Selected projects</h2>
+<div class="grid">
+<div class="card glass"><img src="rk-card.png" alt="Random Keyboard"><span class="tag">Android App · Live</span><h3>Random Keyboard</h3><p>A keyboard whose keys shuffle every time it opens, so a video of your hands cannot reveal your password.</p><a href="/random-keyboard/">Download the app →</a></div>
+<div class="card glass"><span class="tag">Personal AI</span><h3>Infinity</h3><p>My own AI assistant that lives on my PC — Bangla and English voice, a hologram that reacts when it talks, and a local brain for when the internet is gone.</p><a href="#">View details →</a></div>
+<div class="card glass"><span class="tag">ML · Computer Vision</span><h3>Fabric EPI/PPI Meter</h3><p>Point a phone at woven fabric and it reads the thread density — fully offline, error under 0.2% in batch tests.</p><a href="#">View details →</a></div>
+</div>
+
+<h2>About me</h2>
+<div class="about glass"><p>CSE student at Green University of Bangladesh and Chief of Operations across four companies. I look after server and network engineering, head the content department, and teach ICT — then build apps like Random Keyboard and Protidin in the time that is left.</p></div>
+
+<footer class="glass">© Md Mamunur Roshid Apon · Dhaka, Bangladesh</footer>
+<p class="demo-note">Glassmorphism demo — main website unchanged</p>
+</div>
+</body>
+</html>
