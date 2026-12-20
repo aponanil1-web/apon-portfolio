@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apon, Chief of Operations (demo)</title>
+<meta name="description" content="Md Mamunur Roshid Apon runs operations across four companies in Dhaka and builds the tools his teams work with.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · theme: manifesto · macrostructure: poster hero, index rows · nav: wordmark and links · footer: single line */
+/* Hallmark · critique: P5 H5 E4 S4 R5 V4 */
+:root{
+ --color-paper:oklch(13% .01 60);--color-paper-2:oklch(17% .011 60);--color-paper-3:oklch(22% .012 60);
+ --color-ink:oklch(95% .014 85);--color-ink-2:oklch(84% .012 80);--color-muted:oklch(68% .016 65);
+ --color-rule:oklch(31% .014 60);--color-accent:oklch(56% .228 28);--color-accent-ink:oklch(98.5% .004 90);--color-focus:oklch(64% .22 28);
+ --font-display:"Anton","Impact",sans-serif;--font-body:"Public Sans",ui-sans-serif,system-ui,sans-serif;
+ --space-xs:8px;--space-sm:12px;--space-md:20px;--space-lg:32px;--space-xl:56px;--space-2xl:88px;
+ --dur-short:160ms;--ease-out:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+a{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-rule);text-underline-offset:4px;transition:text-decoration-color var(--dur-short) var(--ease-out)}
+a:hover{text-decoration-color:var(--color-accent)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-md)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--space-md) 0;border-bottom:4px solid var(--color-ink)}
+.logo{font-family:var(--font-display);font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
+.nav-links{display:flex;gap:var(--space-lg);font-size:15px}
+.nav-links a{text-decoration:none;color:var(--color-ink-2)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-xl);padding:var(--space-xl) 0 var(--space-lg);align-items:end}
+h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.004em;font-size:clamp(72px,11vw,150px);overflow-wrap:break-word;min-width:0}
+.lede{font-size:20px;font-weight:300;color:var(--color-ink-2);max-width:34ch;margin-top:var(--space-md)}
+.actions{display:flex;gap:var(--space-sm);margin-top:var(--space-lg);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-ink);background:transparent;color:var(--color-ink);font-family:var(--font-display);font-weight:400;font-size:21px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;transition:background-color var(--dur-short) var(--ease-out),color var(--dur-short) var(--ease-out)}
+.btn:hover{background:var(--color-paper-3)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover{background:var(--color-accent);filter:brightness(1.06)}
+.plate{position:relative}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plate img{width:100%;display:block;filter:grayscale(100%) contrast(1.08) brightness(.94)}
+.caption{font-size:14px;color:var(--color-muted);padding-top:var(--space-xs)}
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--color-paper-2);margin-top:var(--space-xl)}
+.figure{padding:var(--space-lg) var(--space-md);border-left:1px solid var(--color-rule)}
+.figure:first-child{border-left:0}
+.figure b{font-family:var(--font-display);font-weight:400;font-size:84px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.figure span{font-size:14.5px;color:var(--color-muted)}
+section{padding:var(--space-2xl) 0 0}
+h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,84px);line-height:1;margin-bottom:var(--space-lg)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--space-md);padding:var(--space-md) 0;border-top:1px solid var(--color-rule);align-items:baseline}
+.row:last-child{border-bottom:1px solid var(--color-rule)}
+.row .label{color:var(--color-muted);font-size:15px}
+.row .value{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05}
+.proj{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--space-md);padding:var(--space-md) 0;border-top:1px solid var(--color-rule);align-items:baseline;text-decoration:none}
+.proj:last-child{border-bottom:1px solid var(--color-rule)}
+.proj .no{font-family:var(--font-display);font-weight:400;font-size:34px;color:var(--color-muted);font-variant-numeric:tabular-nums}
+.proj h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:40px;line-height:1}
+.proj p{color:var(--color-ink-2);max-width:58ch;margin-top:4px}
+.proj .kind{color:var(--color-muted);font-size:14.5px;white-space:nowrap}
+.proj:hover .no{color:var(--color-accent)}
+.about p{font-size:19px;font-weight:300;color:var(--color-ink-2);max-width:62ch}
+.about p+p{margin-top:var(--space-md)}
+footer{margin-top:var(--space-2xl);border-top:1px solid var(--color-rule);padding:var(--space-md) 0 var(--space-xl);display:flex;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;color:var(--color-muted);font-size:14.5px}
+@media(max-width:760px){
+ .nav-links{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);gap:var(--space-lg);padding-top:var(--space-lg)}
+ .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figure{border-top:1px solid var(--color-rule)}
+ .figure b{font-size:64px}
+ .row{grid-template-columns:minmax(0,1fr);gap:2px}
+ .proj{grid-template-columns:44px minmax(0,1fr)}
+ .proj .kind{display:none}
+}
+h1,h2{text-wrap:balance}
+::selection{background:color-mix(in oklab,var(--color-accent) 35%,transparent)}
+html{scrollbar-color:var(--color-rule) var(--color-paper)}
+.btn:active{transform:translateY(1px)}
+a:active{color:var(--color-accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="logo" href="#">Apon</a>
+<div class="nav-links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+<div>
+<h1>Apon<br>runs the<br>operation</h1>
+<p class="lede">Chief of Operations, four companies, Dhaka. Builder of the tools they run on.</p>
+<div class="actions"><a class="btn primary" href="#projects">See the work</a><a class="btn" href="/resume.pdf">Download CV</a></div>
+</div>
+<figure class="plate" id="plate">
+<img src="portrait.webp" alt="Black and white portrait of Md Mamunur Roshid Apon">
+<canvas id="pillars" aria-hidden="true"></canvas>
+<figcaption class="caption">Plate 01. Md Mamunur Roshid Apon, Dhaka.</figcaption>
+</figure>
+</header>
+
+<div class="figures">
+<div class="figure"><b>4</b><span>companies under one operation</span></div>
+<div class="figure"><b>46</b><span>people on the tracker</span></div>
+<div class="figure"><b>11</b><span>projects built and shipped</span></div>
+<div class="figure"><b>6</b><span>certificates, each verifiable</span></div>
+</div>
+
+<section id="work">
+<h2>The sheet</h2>
+<div class="row"><div class="label">Role</div><div class="value">Chief of Operations</div></div>
+<div class="row"><div class="label">Companies</div><div class="value">Hulkenstein, Adamya, QNA, QZ Test</div></div>
+<div class="row"><div class="label">Also</div><div class="value">Head of Content, ICT instructor</div></div>
+<div class="row"><div class="label">Systems</div><div class="value">Servers and networking</div></div>
+<div class="row"><div class="label">Studying</div><div class="value">BSc CSE, Green University</div></div>
+</section>
+
+<section id="projects">
+<h2>Built and shipped</h2>
+<p class="caption" style="margin:-12px 0 20px">Five of eleven. The rest are in the full portfolio.</p>
+<a class="proj" href="/random-keyboard/"><span class="no">01</span><span><h3>Random Keyboard</h3><p>Keys shuffle every time it opens, so a video of your hands cannot reveal your password. Free download, zero permissions.</p></span><span class="kind">Android app, live</span></a>
+<a class="proj" href="#"><span class="no">02</span><span><h3>Infinity</h3><p>A personal AI assistant on my own PC, Bangla and English voice, a hologram that reacts when it talks.</p></span><span class="kind">Personal AI</span></a>
+<a class="proj" href="#"><span class="no">03</span><span><h3>Fabric EPI/PPI Meter</h3><p>Reads woven fabric thread density from a phone photo, fully offline, under 0.2 percent error in batch tests.</p></span><span class="kind">Computer vision</span></a>
+<a class="proj" href="#"><span class="no">04</span><span><h3>Protidin</h3><p>Daily schedule and money app. Alarms ring like a phone call, office tasks sync per account.</p></span><span class="kind">Android app</span></a>
+<a class="proj" href="#"><span class="no">05</span><span><h3>WiFi DensePose</h3><p>Seeing a person through WiFi signals. Three ESP32 boards, whole setup under 5,000 taka.</p></span><span class="kind">Thesis</span></a>
+</section>
+
+<section id="about" class="about">
+<h2>About</h2>
+<p>I am a CSE student who ended up running operations. The work is unglamorous and exact: who owes what by when, which server is down, whether the report numbers add up.</p>
+<p>The building happens after. Apps, dashboards and small tools, made for the same teams, tested on a real phone before anyone else touches them.</p>
+</section>
+
+<footer id="contact">
+<span>© Md Mamunur Roshid Apon, Dhaka</span>
+<span><a href="mailto:aponanil1@gmail.com">aponanil1@gmail.com</a></span>
+<span>Demo, Hallmark Manifesto theme. Design system: unslop by @heydamir</span>
+</footer>
+</div>
+<script>
+(function(){
+ var plate=document.getElementById('plate'),cv=document.getElementById('pillars'),ctx=cv.getContext('2d');
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var mx=-999,my=-999;
+ function size(){var r=plate.getBoundingClientRect();cv.width=r.width;cv.height=r.height-24;draw();}
+ function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  var cols=18,rows=12,gx=cv.width/cols,gy=cv.height/rows;
+  ctx.lineWidth=1;
+  for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){
+   var x=(i+.5)*gx,y=(j+.5)*gy;
+   var d=Math.hypot(x-mx,y-my),lift=Math.max(0,1-d/180);
+   var h=4+lift*34;
+   ctx.strokeStyle='rgba(230,70,50,'+(0.10+lift*0.75)+')';
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-h);ctx.stroke();
+   ctx.fillStyle='rgba(230,70,50,'+(0.15+lift*0.85)+')';
+   ctx.fillRect(x-1,y-h-1,2,2);
+  }
+ }
+ plate.addEventListener('pointermove',function(e){if(reduced)return;var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;draw();});
+ plate.addEventListener('pointerleave',function(){mx=-999;my=-999;draw();});
+ window.addEventListener('resize',size);
+ size();
+})();
+</script>
+</body>
+</html>
