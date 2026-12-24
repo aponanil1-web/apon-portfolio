@@ -560,7 +560,7 @@ addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e
   for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
    var i=(y*cols+x)*4,a=data[i+3]/255;
    var lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
-   var v=Math.pow(lum,0.6)*a;
+   var v=(0.22+0.78*Math.pow(lum,0.55))*a;
    if(v<0.05)continue;
    cells.push({x:x*cw,y:y*ch,v:v,seed:Math.random(),ch:RAMP[Math.min(9,Math.floor(v*10))]});
   }
@@ -576,11 +576,11 @@ addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e
   var p=Math.min(1,(t-start)/3200);
   for(var k=0;k<cells.length;k++){
    var c=cells[k];if(c.seed>p)continue;
-   ctx.fillStyle='hsl(36 75% '+(38+c.v*42)+'%)';
+   ctx.fillStyle='hsl(36 75% '+(34+c.v*46)+'%)';
    ctx.fillText(c.ch,c.x,c.y);
   }
   if(p<1){raf=requestAnimationFrame(draw);}
-  else{setTimeout(function(){box.classList.add('revealed');},450);}
+  else{setTimeout(function(){box.classList.add('revealed');},1400);}
  }
  function play(){box.classList.remove('revealed');cellW=build();cancelAnimationFrame(raf);start=performance.now();raf=requestAnimationFrame(draw);}
  if(img.complete&&img.naturalWidth)play();else img.addEventListener('load',play);
