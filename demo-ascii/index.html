@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apon in ASCII (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A portrait of Apon rendered live as ASCII characters in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · theme: darkroom amber · macrostructure: poster hero · nav: wordmark and links · footer: single line */
+/* Hallmark · critique: P5 H5 E4 S5 R5 V4 */
+:root{
+ --color-paper:oklch(12.5% .008 55);--color-paper-2:oklch(16% .009 55);
+ --color-ink:oklch(92% .012 78);--color-ink-2:oklch(80% .012 75);--color-muted:oklch(68% .012 65);
+ --color-rule:oklch(29% .01 55);--color-accent:oklch(73% .15 58);--color-accent-ink:oklch(12.5% .008 55);--color-focus:oklch(73% .15 58);
+ --font-display:"Sofia Sans Extra Condensed",ui-sans-serif,sans-serif;--font-body:"Barlow",ui-sans-serif,sans-serif;--font-mono:"JetBrains Mono",monospace;
+ --space-md:20px;--space-lg:32px;--space-xl:56px;--dur-short:160ms;--ease-out:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scrollbar-color:var(--color-rule) var(--color-paper)}
+body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+::selection{background:color-mix(in oklab,var(--color-accent) 35%,transparent)}
+a{color:var(--color-ink);text-decoration:none}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-md)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--space-md) 0;border-bottom:1px solid var(--color-rule)}
+.logo{font-family:var(--font-display);font-size:30px;text-transform:uppercase}
+.nav-links{display:flex;gap:var(--space-lg);font-size:15px}
+.nav-links a{color:var(--color-ink-2)}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--space-xl);padding:var(--space-xl) 0;align-items:center}
+h1{font-family:var(--font-display);font-weight:200;text-transform:uppercase;line-height:1;font-size:clamp(76px,11vw,150px);text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.lede{font-size:20px;font-weight:300;color:var(--color-ink-2);max-width:32ch;margin-top:var(--space-md)}
+.actions{display:flex;gap:12px;margin-top:var(--space-lg);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-lg);border:1px solid var(--color-ink);font-family:var(--font-display);font-size:21px;text-transform:uppercase;transition:background-color var(--dur-short) var(--ease-out)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.stage{background:var(--color-paper-2);border:1px solid var(--color-rule);padding:var(--space-md)}
+.stage canvas{width:100%;display:block}
+.caption{font-size:14px;color:var(--color-muted);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.caption button{background:none;border:0;color:var(--color-accent);font:inherit;cursor:pointer;padding:0}
+footer{border-top:1px solid var(--color-rule);padding:var(--space-md) 0 var(--space-xl);color:var(--color-muted);font-size:14.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--space-lg);padding-top:var(--space-lg)}.nav-links{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/">Apon</a><div class="nav-links"><a href="/">Home</a><a href="/random-keyboard/">Random Keyboard</a></div></nav>
+<header class="hero">
+<div>
+<h1>Apon, in code</h1>
+<p class="lede">This portrait is not a picture. It is text, drawn live in your browser.</p>
+<div class="actions"><a class="btn primary" href="/">See the portfolio</a><a class="btn" href="/random-keyboard/">Random Keyboard</a></div>
+</div>
+<figure class="stage">
+<canvas id="ascii" role="img" aria-label="ASCII art portrait of Md Mamunur Roshid Apon"></canvas>
+<figcaption class="caption"><span id="stat">Rendering characters</span><button id="replay" type="button">Replay the resolve</button></figcaption>
+</figure>
+</header>
+<footer><span>© Md Mamunur Roshid Apon, Dhaka</span><span>ASCII demo, main website unchanged</span></footer>
+</div>
+<script>
+(function(){
+ var cv=document.getElementById('ascii'),ctx=cv.getContext('2d'),stat=document.getElementById('stat');
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var RAMP=' .:-=+*#%@';
+ var cells=[],cols=0,rows=0,cw=0,ch=0,start=0,mx=-9999,my=-9999,raf=0;
+ var img=new Image();
+ img.onload=function(){build();play();};
+ img.src='portrait.webp';
+ function build(){
+  var W=cv.parentElement.clientWidth-40;
+  cols=W<420?84:118;
+  var ratio=img.height/img.width;
+  rows=Math.round(cols*ratio*0.52);
+  cw=W/cols;ch=cw*1.9;
+  cv.width=W;cv.height=Math.round(rows*ch);
+  var off=document.createElement('canvas');off.width=cols;off.height=rows;
+  var o=off.getContext('2d');o.drawImage(img,0,0,cols,rows);
+  var data=o.getImageData(0,0,cols,rows).data;
+  cells=[];
+  for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+   var i=(y*cols+x)*4,a=data[i+3]/255;
+   var lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
+   var v=lum*a;
+   if(v<0.04)continue;
+   cells.push({x:x,y:y,v:v,seed:Math.random(),ch:RAMP[Math.min(RAMP.length-1,Math.floor(v*RAMP.length))]});
+  }
+  stat.textContent=cells.length.toLocaleString('en-US')+' characters, drawn from the portrait';
+ }
+ function draw(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.font='400 '+Math.max(7,cw*1.55)+'px "JetBrains Mono",monospace';
+  ctx.textBaseline='top';
+  var p=reduced?1:Math.min(1,(t-start)/2600);
+  for(var k=0;k<cells.length;k++){
+   var c=cells[k];
+   if(c.seed>p)continue;
+   var px=c.x*cw,py=c.y*ch;
+   var d=Math.hypot(px-mx,py-my),glow=Math.max(0,1-d/150);
+   var light=42+c.v*38+glow*22;
+   ctx.fillStyle='hsl(36 72% '+light+'%)';
+   ctx.fillText(glow>0.55?'@':c.ch,px,py);
+  }
+  if(p<1)raf=requestAnimationFrame(draw);
+ }
+ function play(){cancelAnimationFrame(raf);start=performance.now();raf=requestAnimationFrame(draw);}
+ cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*(cv.width/r.width);my=(e.clientY-r.top)*(cv.height/r.height);if(!raf||performance.now()-start>2600)draw(performance.now());});
+ cv.addEventListener('pointerleave',function(){mx=-9999;my=-9999;draw(performance.now());});
+ document.getElementById('replay').addEventListener('click',play);
+ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();draw(performance.now());},180);});
+})();
+</script>
+</body>
+</html>
