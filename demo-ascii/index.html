@@ -74,19 +74,19 @@ footer{border-top:1px solid var(--color-rule);padding:var(--space-md) 0 var(--sp
  img.src='portrait.webp';
  function build(){
   var W=cv.parentElement.clientWidth-40;
-  cols=W<420?84:118;
-  var ratio=img.height/img.width;
+  cols=W<420?96:140;
+  var cropH=img.height*0.62;var ratio=cropH/img.width;
   rows=Math.round(cols*ratio*0.52);
   cw=W/cols;ch=cw*1.9;
   cv.width=W;cv.height=Math.round(rows*ch);
   var off=document.createElement('canvas');off.width=cols;off.height=rows;
-  var o=off.getContext('2d');o.drawImage(img,0,0,cols,rows);
+  var o=off.getContext('2d');o.drawImage(img,0,0,img.width,cropH,0,0,cols,rows);
   var data=o.getImageData(0,0,cols,rows).data;
   cells=[];
   for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
    var i=(y*cols+x)*4,a=data[i+3]/255;
    var lum=(0.2126*data[i]+0.7152*data[i+1]+0.0722*data[i+2])/255;
-   var v=lum*a;
+   var v=Math.pow(lum,0.62)*a;
    if(v<0.04)continue;
    cells.push({x:x,y:y,v:v,seed:Math.random(),ch:RAMP[Math.min(RAMP.length-1,Math.floor(v*RAMP.length))]});
   }
